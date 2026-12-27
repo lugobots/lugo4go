@@ -7,6 +7,18 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func TestVector_Normalize(t *testing.T) {
+	zero := &Vector{}
+	assert.Same(t, zero, zero.Normalize())
+	assert.Zero(t, zero.X)
+	assert.Zero(t, zero.Y)
+
+	v := &Vector{X: 3, Y: -4}
+	assert.Same(t, v, v.Normalize())
+	assert.Equal(t, 60.0, v.X)
+	assert.Equal(t, -80.0, v.Y)
+}
+
 func TestVector_AngleWith_ZeroDegree(t *testing.T) {
 	type tTable struct {
 		vecA *Vector

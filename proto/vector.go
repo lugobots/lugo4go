@@ -64,9 +64,13 @@ func (v *Vector) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Normalizes the vector on base 100 (not 1 as conventional) to reduce the loss.
+// Normalize scales v in place to length 100 to reduce precision loss.
+// A zero vector has no direction and is returned unchanged.
 func (v *Vector) Normalize() *Vector {
 	length := v.Length()
+	if length == 0 {
+		return v
+	}
 	_, _ = v.Scale(100 / length)
 	return v
 }
